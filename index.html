@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERP Command</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◎</span>
+    <span class="brand-name">SERP<span class="brand-accent">Command</span></span>
+  </div>
+  <button class="btn-primary" id="openAddSite">+ Add Website</button>
+</header>
+
+<main id="app">
+  <section class="intro">
+    <h1>Google ranking, tracked across every site you run.</h1>
+    <p>Ten specialist agents work each property — keywords, content, technical health, backlinks, and live SERP position. No AI-answer-engine noise. Just Google.</p>
+  </section>
+
+  <section id="siteGrid" class="site-grid"></section>
+
+  <section id="emptyState" class="empty-state" hidden>
+    <p class="empty-eyebrow">No websites yet</p>
+    <h2>Add your first site to deploy the agent team</h2>
+    <button class="btn-primary" id="emptyAddSite">+ Add Website</button>
+  </section>
+</main>
+
+<!-- Add Site Modal -->
+<div class="modal-backdrop" id="addSiteModal" hidden>
+  <div class="modal">
+    <h2>Add a website</h2>
+    <label>Site name<input id="f_name" type="text" placeholder="e.g. My Fitness Blog"></label>
+    <label>URL<input id="f_url" type="text" placeholder="https://example.com"></label>
+    <label>Niche<input id="f_niche" type="text" placeholder="e.g. home fitness for beginners"></label>
+    <label>Target keywords (comma separated)<input id="f_keywords" type="text" placeholder="best creatine, home workout, keto meal plan"></label>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelAddSite">Cancel</button>
+      <button class="btn-primary" id="submitAddSite">Deploy site</button>
+    </div>
+  </div>
+</div>
+
+<!-- Site Detail Panel -->
+<div class="modal-backdrop" id="siteDetailModal" hidden>
+  <div class="modal modal-wide">
+    <div class="detail-header">
+      <div>
+        <p class="empty-eyebrow" id="dd_niche"></p>
+        <h2 id="dd_name"></h2>
+        <a id="dd_url" href="#" target="_blank" class="site-link"></a>
+      </div>
+      <button class="btn-ghost" id="closeDetail">Close</button>
+    </div>
+    <div class="agent-grid" id="agentGrid"></div>
+    <div class="result-panel" id="resultPanel" hidden>
+      <div class="result-header">
+        <h3 id="resultTitle"></h3>
+        <button class="btn-ghost" id="closeResult">✕</button>
+      </div>
+      <pre id="resultBody"></pre>
+    </div>
+  </div>
+</div>
+
+<script id="agentsData" type="application/json">{{ agents|tojson }}</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
